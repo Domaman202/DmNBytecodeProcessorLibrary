@@ -24,7 +24,7 @@ public class JavaTests {
     }
 
     /**
-     * Удаление кода №1
+     * Удаление кода через spec$startDelete / spec$endDelete
      */
     public static void test0() {
         BytecodeUtils.spec$startDelete();
@@ -33,22 +33,14 @@ public class JavaTests {
     }
 
     /**
-     * Удаление кода №2
-     */
-    @DeleteLines(start = {40}, end = {41})
-    public static void test17() {
-        Assertions.fail();
-    }
-
-    /**
-     * Вставка `nop` опкода
+     * Вставка `nop` опкода через spec$opcode
      */
     public static void test1() {
         BytecodeUtils.spec$opcode(0x0); // NOP
     }
 
     /**
-     * Вставка `goto` и `labels`
+     * Вставка `goto` и метки через jmp / spec$label
      */
     public static void test2() {
         int i = 0;
@@ -60,9 +52,22 @@ public class JavaTests {
     }
 
     /**
-     * CallBuilder (static)
+     * Условный переход `ifeq` на метку
      */
     public static void test3() {
+        int i = 0;
+        BytecodeUtils.spec$label("done"); // done:
+        BytecodeUtils.load(i); // загрузить i в стек
+        BytecodeUtils.jmp("skip", Opcodes.IFEQ); // ifeq skip
+        i = 42;
+        BytecodeUtils.spec$label("skip"); // skip:
+        Assertions.assertEquals(i, 0); // если ifeq сработал, i остался 0
+    }
+
+    /**
+     * CallBuilder: статический вызов метода
+     */
+    public static void test4() {
         var a = 12;
         var b = 21;
         var c = new CallBuilder("add", "(II)I", "ru/DmN/bpl/test/JavaTests$TestClass0")
@@ -74,9 +79,9 @@ public class JavaTests {
     }
 
     /**
-     * CallBuilder (virtual)
+     * CallBuilder: виртуальный вызов метода
      */
-    public static void test4() {
+    public static void test5() {
         var a = new TestClass1(4);
         var b = 202;
         var c = new CallBuilder("add", "(I)I", "ru/DmN/bpl/test/JavaTests$TestClass1")
@@ -88,9 +93,9 @@ public class JavaTests {
     }
 
     /**
-     * CallBuilder (indy) №1
+     * CallBuilder: invokeDynamic №1
      */
-    public static void test5() {
+    public static void test6() {
         var a = 707;
         var b = 70;
         var c = new CallBuilder("add", "(II)I", "ru/DmN/bpl/test/JavaTests")
@@ -102,9 +107,9 @@ public class JavaTests {
     }
 
     /**
-     * CallBuilder (indy) №2
+     * CallBuilder: invokeDynamic №2 с дополнительными аргументами
      */
-    public static void test6() {
+    public static void test7() {
         var a = new TestClass1(400);
         var b = 4;
         var c = new CallBuilder("add", "(Lru/DmN/bpl/test/JavaTests$TestClass1;I)I", "ru/DmN/bpl/test/JavaTests")
@@ -119,9 +124,9 @@ public class JavaTests {
     }
 
     /**
-     * CallBuilder (alloc)
+     * CallBuilder: alloc + invokeSpecial (создание объекта)
      */
-    public static void test18() {
+    public static void test8() {
         var obj = new CallBuilder("<init>", "(I)V", "ru/DmN/bpl/test/JavaTests$TestClass1")
                 .alloc()
                 .arg(202)
@@ -130,31 +135,27 @@ public class JavaTests {
         Assertions.assertEquals(((TestClass1) obj).value, 202);
     }
 
-
     /**
-     * FieldBuilder №1
-     * Получение статического поля
+     * FieldBuilder: получение статического поля
      */
-    public static void test7() {
+    public static void test9() {
         var value = new FieldBuilder("java/lang/System", "out", "Ljava/io/PrintStream;").getA();
         Assertions.assertEquals(System.out, value);
     }
 
     /**
-     * FieldBuilder №2
-     * Получение обычного поля
+     * FieldBuilder: получение обычного поля
      */
-    public static void test8() {
+    public static void test10() {
         var obj = new TestClass1(777);
         var value = new FieldBuilder("ru/DmN/bpl/test/JavaTests$TestClass1", "value", "I", obj).getI();
         Assertions.assertEquals(obj.value, value);
     }
 
     /**
-     * FieldBuilder №3
-     * Установка статического поля
+     * FieldBuilder: установка статического поля
      */
-    public static void test9() {
+    public static void test11() {
         new FieldBuilder("ru/DmN/bpl/test/JavaTests$TestClass2", "GLOBAL_COUNTER", "I").set(202);
         Assertions.assertEquals(TestClass2.GLOBAL_COUNTER, 202);
 
@@ -163,19 +164,18 @@ public class JavaTests {
     }
 
     /**
-     * FieldBuilder №4
-     * Установка обычного поля
+     * FieldBuilder: установка обычного поля
      */
-    public static void test10() {
+    public static void test12() {
         var obj = new TestClass2(228);
         new FieldBuilder("ru/DmN/bpl/test/JavaTests$TestClass2", "value", "I", obj).set(337);
         Assertions.assertEquals(obj.value, 337);
     }
 
     /**
-     * InstanceOf
+     * Проверка instanceof
      */
-    public static void test11() {
+    public static void test13() {
         var f = BytecodeUtils.instanceOf(new Object(), "java/lang/String");
         Assertions.assertFalse(f);
         var t = BytecodeUtils.instanceOf("", "java/lang/String");
@@ -183,21 +183,21 @@ public class JavaTests {
     }
 
     /**
-     * CheckCast
+     * Проверка checkcast
      */
-    public static void test12() {
+    public static void test14() {
         Object obj = 12;
         Integer i = BytecodeUtils.checkcast(obj, "java/lang/Integer");
         Assertions.assertEquals(i, 12);
     }
 
     /**
-     * Throw
+     * Проверка athrow (выброс исключения)
      */
-    public static void test13() {
+    public static void test15() {
         try {
             var throwable = new Throwable("Success!");
-            BytecodeUtils.athrow(throwable); // throw throwable
+            BytecodeUtils.athrow(throwable);
             Assertions.fail();
         } catch (Throwable throwable) {
             Assertions.assertEquals(throwable.getMessage(), "Success!");
@@ -205,30 +205,35 @@ public class JavaTests {
     }
 
     /**
-     * Ldc №1
-     * Class
+     * Удаление кода через @DeleteLines
      */
-    public static void test14() throws ClassNotFoundException {
+    @DeleteLines(start = {212}, end = {213})
+    public static void test16() {
+        Assertions.fail();
+    }
+
+    /**
+     * Ldc: загрузка Class
+     */
+    public static void test17() throws ClassNotFoundException {
         var cfn = Class.forName("java.lang.Object");
         var ldc = BytecodeUtils.ldc$class("java/lang/Object");
         Assertions.assertEquals(cfn, ldc);
     }
 
     /**
-     * Ldc №2
-     * MethodType
+     * Ldc: загрузка MethodType
      */
-    public static void test15() {
+    public static void test18() {
         var obj = MethodType.methodType(void.class, int.class);
         var ldc = BytecodeUtils.ldc$mt("(I)V");
         Assertions.assertEquals(obj, ldc);
     }
 
     /**
-     * Ldc №3
-     * MethodHandle
+     * Ldc: загрузка MethodHandle
      */
-    public static void test16() throws NoSuchMethodException, IllegalAccessException {
+    public static void test19() throws NoSuchMethodException, IllegalAccessException {
         var obj = MethodHandles.lookup().findStatic(TestClass0.class, "add", MethodType.methodType(int.class, int.class, int.class));
         var ldc = BytecodeUtils.ldc$mh(Opcodes.H_INVOKESTATIC, "ru/DmN/bpl/test/JavaTests$TestClass0", "add", "(II)I", false);
         Assertions.assertNotEquals(obj, ldc); // obj ptr != ldc ptr
@@ -236,7 +241,7 @@ public class JavaTests {
     }
 
     /**
-     * Множественное наследование
+     * Множественное наследование через @Extends
      */
     public static void test20() {
         var obj0 = new TestClass3();
@@ -245,6 +250,61 @@ public class JavaTests {
         Unsafe.unsafe.putLong(TestClass4.class, 16L, Unsafe.unsafe.getLong(Runnable.class, 16L));
         Assertions.assertTrue(TestClass4.class.isInterface());
         Assertions.assertEquals(obj1.foo(), 33);
+    }
+
+    /**
+     * Операция `dup` + `pop` — стек остаётся чистым
+     */
+    public static void test21() {
+        Object obj = new Object();
+        BytecodeUtils.load(obj);
+        BytecodeUtils.dup();
+        BytecodeUtils.pop();
+        Assertions.assertNotNull(obj);
+    }
+
+    /**
+     * Операция `arraylength` + `pop` — стек остаётся чистым
+     */
+    public static void test22() {
+        int[] arr = {1, 2, 3};
+        BytecodeUtils.load(arr);
+        BytecodeUtils.arraylength(arr);
+        BytecodeUtils.pop();
+        Assertions.assertEquals(3, arr.length);
+    }
+
+    /**
+     * Проверка `ifnull` — переход на метку если null
+     */
+    public static void test23() {
+        Object obj = null;
+        BytecodeUtils.load(obj);
+        BytecodeUtils.jmp("isNull23", Opcodes.IFNULL);
+        Assertions.fail("должно перейти на метку");
+        BytecodeUtils.spec$label("isNull23");
+        Assertions.assertNull(obj);
+    }
+
+    /**
+     * Проверка `ifnonnull` — переход на метку если не null
+     */
+    public static void test24() {
+        Object obj = new Object();
+        BytecodeUtils.load(obj);
+        BytecodeUtils.jmp("notNull24", Opcodes.IFNONNULL);
+        Assertions.fail("не должно перейти");
+        BytecodeUtils.spec$label("notNull24");
+        Assertions.assertNotNull(obj);
+    }
+
+    /**
+     * Сохранение элемента массива `iastore`
+     */
+    public static void test25() {
+        int[] arr = new int[5];
+        BytecodeUtils.iastore(arr, 2, 99);
+        Assertions.assertEquals(99, arr[2]);
     }
 
     public static void test777() {

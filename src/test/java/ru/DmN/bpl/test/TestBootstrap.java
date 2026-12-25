@@ -16,7 +16,7 @@ import java.net.URLClassLoader;
 public class TestBootstrap {
     public static final SmartClassLoader loader = new SmartClassLoader(TestBootstrap.class.getClassLoader());
 
-//    @Test
+    @Test
     public void main() throws Throwable {
         test("ru.DmN.bpl.test.other.OtherTests");
         test("ru.DmN.bpl.test.KotlinTests");

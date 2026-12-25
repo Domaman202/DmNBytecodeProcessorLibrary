@@ -5,6 +5,26 @@ import ru.DmN.bpl.annotations.Const;
 import ru.DmN.bpl.annotations.NoExpression;
 import ru.DmN.bpl.annotations.SingleLine;
 
+/**
+ * Флуэнт-построитель вызовов методов для байткод-процессора.
+ * <p>
+ * Цепочки вызовов вида {@code new CallBuilder(name, desc, clazz).arg(...).invokeStatic(...).endI()}
+ * в исходном коде выбрасывают {@link ru.DmN.bpl.exceptions.NotProcessedInsertionException} — они являются маркерами,
+ * которые {@link ClassProcessor} заменяет на реальные инструкции ASM при обработке класса.
+ * </p>
+ * <p>
+ * Пример:
+ * <pre>
+ * {@code
+ * int result = new CallBuilder("add", "(II)I", "ru/dmn/MyClass")
+ *         .arg(a)
+ *         .arg(b)
+ *         .invokeStatic(false)
+ *         .endI();
+ * }
+ * </pre>
+ * </p>
+ */
 @SuppressWarnings("unused")
 @SingleLine
 public final class CallBuilder {
@@ -12,114 +32,114 @@ public final class CallBuilder {
     public static final String CLASS_NAME = CallBuilder.class.getName().replace('.', '/');
 
     public CallBuilder(@Const String name, @Const String desc, @Const String clazz) {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder alloc() {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder arg(@NoExpression Object value) {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder arg(@NoExpression double value) {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder arg(@NoExpression float value) {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder arg(@NoExpression long value) {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder arg(@NoExpression int value) {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder arg(@NoExpression short value) {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder arg(@NoExpression byte value) {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder arg(@NoExpression boolean value) {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder invokeVirtual() {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder invokeSpecial(@Const boolean isInterface) {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder invokeStatic(@Const boolean isInterface) {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder invokeInterface() {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder invokeDynamic(@Const String bname, @Const String bdesc) {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder invokeDynamic(@Const String bname, @Const String bdesc, @Const int argc) {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder ldc(@Const String name, @Const String desc, @Const String clazz, @Const String bname, @Const String bdesc) {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public CallBuilder ldc(@Const String name, @Const String desc, @Const String clazz, @Const String bname, @Const String bdesc, @Const int argc) {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public Object endA() {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public double endD() {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public float endF() {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public long endL() {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public int endI() {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public char endC() {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public short endS() {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public byte endB() {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public boolean endZ() {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 
     public void end() {
-        throw BytecodeUtils.THROW;
+        throw new ru.DmN.bpl.exceptions.NotProcessedInsertionException("Не обработанная вставка!");
     }
 }
