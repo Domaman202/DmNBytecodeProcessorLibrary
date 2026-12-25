@@ -2,12 +2,14 @@ plugins {
     id 'java'
     id 'maven-publish'
     id 'org.jetbrains.kotlin.jvm'
+    id 'signing'
 }
 
-group 'ru.DmN'
-version '13.0'
+group = 'io.github.domaman202'
+version = '13.0'
 
 repositories {
+    mavenLocal()
     mavenCentral()
 }
 
@@ -27,17 +29,13 @@ test {
     useJUnitPlatform()
 }
 
-task sourcesJar(type: Jar, dependsOn: classes) {
-    from sourceSets.main.allSource
+java {
+    withSourcesJar()
+    withJavadocJar()
 }
 
-task javadocJar(type: Jar, dependsOn: javadoc) {
-    from javadoc.destinationDir
-}
-
-artifacts {
-    archives sourcesJar
-    archives javadocJar
+tasks.named('javadoc') {
+    options.addStringOption('Xdoclint:none', '-quiet')
 }
 
 sourceCompatibility = JavaVersion.VERSION_16
@@ -62,6 +60,49 @@ publishing {
             artifactId = 'DmNBytecodeUtils'
             version = project.version
             from components.java
+
+            pom {
+                name.set('DmNBytecodeUtils')
+                description.set('Библиотека для постобработки Java-байткода на основе ObjectWeb ASM.')
+                url.set('https://github.com/Domaman202/DmNBytecodeProcessorLibrary')
+
+                licenses {
+                    license {
+                        name.set('The Apache License, Version 2.0')
+                        url.set('https://www.apache.org/licenses/LICENSE-2.0.txt')
+                    }
+                }
+
+                developers {
+                    developer {
+                        id.set('DomamaN202')
+                        name.set('DomamaN202')
+                        email.set('vip.domaman@mail.ru')
+                    }
+                }
+
+                scm {
+                    connection.set('scm:git:git://github.com/Domaman202/DmNBytecodeProcessorLibrary.git')
+                    developerConnection.set('scm:git:ssh://github.com/Domaman202/DmNBytecodeProcessorLibrary.git')
+                    url.set('https://github.com/Domaman202/DmNBytecodeProcessorLibrary')
+                }
+            }
         }
     }
+
+    repositories {
+        maven {
+            name = 'OSSRH'
+            url = uri('https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/')
+            credentials {
+                username = System.getenv('MAVEN_USERNAME') ?: project.findProperty('mavenUsername') ?: ''
+                password = System.getenv('MAVEN_PASSWORD') ?: project.findProperty('mavenPassword') ?: ''
+            }
+        }
+    }
+}
+
+signing {
+    useGpgCmd()
+    sign(publishing.publications.maven)
 }

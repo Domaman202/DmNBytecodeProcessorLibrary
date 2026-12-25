@@ -34,7 +34,7 @@ src/main/java/ru/DmN/bpl/
 
 ### Подключение
 
-Библиотека собирается Gradle. Артект публикации: `ru.DmN:DmNBytecodeUtils`.
+Библиотека собирается Gradle. Артект публикации: `io.github.domaman202:DmNBytecodeUtils`.
 
 Зависимости:
 * `org.ow2.asm:asm:9.11.1`
