@@ -3,6 +3,3 @@
 .kotlin
 build
 dump
-
-# Секреты публикации — не коммитить
-gradle.properties
