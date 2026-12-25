@@ -106,3 +106,21 @@ signing {
     useGpgCmd()
     sign(publishing.publications.maven)
 }
+
+/**
+ * Ручная публикация в Maven Central (Sonatype OSSRH staging).
+ * Запуск: ./gradlew publishToMavenCentral
+ * Требуются переменные окружения MAVEN_USERNAME, MAVEN_PASSWORD и GPG-ключ.
+ */
+task publishToMavenCentral {
+    dependsOn 'assemble', 'publishMavenPublicationToOSSRHRepository'
+    doLast {
+        println ''
+        println '======================================================================='
+        println '  ARTEFACTЫ ЗАГРУЖЕНЫ В OSSRH STAGING'
+        println '  Далее зайдите на https://central.sonatype.org/ и нажмите "Release"'
+        println '  чтобы артефакт попал в Центральный репозиторий Maven.'
+        println '======================================================================='
+        println ''
+    }
+}
