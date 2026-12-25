@@ -92,13 +92,6 @@ Object value = new FieldBuilder("java/lang/System", "out", "Ljava/io/PrintStream
 new FieldBuilder("ru/dmn/MyClass", "counter", "I").set(42);
 ```
 
-## Примечания
-
-* Пакет `ru.DmN.bpl` сохранён с заглавных букв для обратной совместимости (не переименовывайте в `ru.dmn.bpl`, если уже используете библиотеку).
-* Методы `BytecodeUtils`, `CallBuilder`, `FieldBuilder` в исходном коде выбрасывают `NotProcessedInsertionException` — это маркеры, которые заменяются на реальные инструкции во время обработки `ClassProcessor`. Если исключение дошло до выполнения, значит класс не был обработан процессором.
-* `LabelMap` используется для сопоставления имён меток (`spec$label` / `jmp`) с реальными метками ASM.
-* Для автоматической постобработки классов в Gradle-проектах используйте плагин `io.github.domaman202.bytecode-processor` (пакет `ru.DmN.bpl.gradle`).
-
 ## Лицензия
 
 Распространяется под лицензией [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt).
